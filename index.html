@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Trading Entry Form</title>
+</head>
+<body>
+
+<h2>Trading Journal Form</h2>
+
+<form id="tradeForm">
+  
+  <label>Date:</label><br>
+  <input type="date" name="date" required><br><br>
+
+  <label>Pair:</label><br>
+  <select name="pair" required>
+    <option value="BTCUSD">BTCUSD</option>
+    <option value="XAUUSD">XAUUSD</option>
+  </select><br><br>
+
+  <label>Type:</label><br>
+  <select name="type" required>
+    <option value="Buy">Buy</option>
+    <option value="Sell">Sell</option>
+  </select><br><br>
+
+  <label>Lot:</label><br>
+  <input type="number" step="0.01" name="lot" required><br><br>
+
+  <label>Reason for Entry:</label><br>
+  <textarea name="reason" required></textarea><br><br>
+
+  <button type="submit">Submit</button>
+
+</form>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbyyBbm6JTqu7Cb9fyfYVbcjzwEdGAAUmlaX1tRBfR0WpugXp4aHcZ9r0rPUs3S6jlxU-A/exec ";
+
+document.getElementById("tradeForm")
+  .addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+
+    fetch(scriptURL, {
+      method: "POST",
+      body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+      alert("Data berhasil dikirim!");
+      document.getElementById("tradeForm").reset();
+    })
+    .catch(error => alert("Error: " + error));
+});
+</script>
+
+</body>
+</html>
